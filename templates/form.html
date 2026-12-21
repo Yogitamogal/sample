@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% if student %}{% set page_title = "Edit Student" %}{% else %}{% set page_title = "Add Student" %}{% endif %}
+{% block title %}{{ page_title }} | Student Manager{% endblock %}
+{% block content %}
+<div class="form-card">
+    <p class="eyebrow">STUDENT RECORD</p>
+    <h1>{{ page_title }}</h1>
+    <p class="muted">Enter the student's details below. Name, email and course are required.</p>
+    <form method="post">
+        <label>Full name *</label>
+        <input name="name" required maxlength="100" value="{{ student.name if student else '' }}" placeholder="e.g. Aditi Sharma">
+        <label>Email address *</label>
+        <input type="email" name="email" required maxlength="150" value="{{ student.email if student else '' }}" placeholder="student@example.com">
+        <label>Course *</label>
+        <input name="course" required maxlength="100" value="{{ student.course if student else '' }}" placeholder="e.g. B.Sc. Computer Science">
+        <label>Phone number</label>
+        <input name="phone" maxlength="20" value="{{ student.phone if student else '' }}" placeholder="Optional">
+        <div class="form-actions">
+            <button class="button" type="submit">Save Student</button>
+            <a class="button secondary" href="{{ url_for('index') }}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

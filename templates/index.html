@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Student Manager{% endblock %}
+{% block content %}
+<section class="heading-row">
+    <div><p class="eyebrow">OVERVIEW</p><h1>Student Dashboard</h1><p class="muted">Manage student records in one place.</p></div>
+    <a class="button" href="{{ url_for('add_student') }}">+ Add Student</a>
+</section>
+<div class="stat-card"><span>Total students</span><strong>{{ total }}</strong></div>
+<form class="search" method="get" action="{{ url_for('index') }}">
+    <input type="text" name="search" placeholder="Search by name, email or course..." value="{{ search }}">
+    <button class="button secondary" type="submit">Search</button>
+    {% if search %}<a class="clear" href="{{ url_for('index') }}">Clear</a>{% endif %}
+</form>
+<div class="table-wrap">
+<table>
+    <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Course</th><th>Phone</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td><td class="name">{{ student.name }}</td><td>{{ student.email }}</td>
+            <td><span class="tag">{{ student.course }}</span></td><td>{{ student.phone or "—" }}</td>
+            <td class="actions">
+                <a href="{{ url_for('edit_student', student_id=student.id) }}">Edit</a>
+                <form method="post" action="{{ url_for('delete_student', student_id=student.id) }}" onsubmit="return confirm('Delete this student record?');">
+                    <button class="delete" type="submit">Delete</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="6" class="empty">No students found. Add your first student to get started.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
